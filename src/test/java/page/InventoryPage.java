@@ -7,7 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.time.Duration;
-
+import org.openqa.selenium.interactions.Actions;
 
 public class InventoryPage {
 
@@ -49,7 +49,11 @@ public class InventoryPage {
         System.out.println("Cart href: " + cart.getAttribute("href"));
         System.out.println("Cart HTML: " + cart.getAttribute("outerHTML"));
 
-        cart.click();
+//        cart.click();
+        new Actions(driver)
+                .moveToElement(cart)
+                .click()
+                .perform();
 
         wait.until(ExpectedConditions.urlContains("cart.html"));
 

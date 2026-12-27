@@ -35,6 +35,7 @@ public class LoginTest {
 
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+
         driver.get("https://www.saucedemo.com/");
         DemoController.pause();
 
