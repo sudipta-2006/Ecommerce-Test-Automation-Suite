@@ -2,719 +2,827 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Control Center</title>
-  <style>
-    :root {
-      --bg: #0b1220;
-      --panel: #121c2f;
-      --panel2: #1a2740;
-      --text: #e6ebf5;
-      --muted: #8b9bb4;
-      --line: #223049;
-      --accent: #3b82f6;
-      --green: #22c55e;
-      --red: #ef4444;
-      --amber: #f59e0b;
-      --orange: #f97316;
-      --side: #0e1626
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Center</title>
+    <style>
+        :root {
+          --bg: #0b1220;
+          --panel: #121c2f;
+          --panel2: #1a2740;
+          --text: #e6ebf5;
+          --muted: #8b9bb4;
+          --line: #223049;
+          --accent: #3b82f6;
+          --green: #22c55e;
+          --red: #ef4444;
+          --amber: #f59e0b;
+          --orange: #f97316;
+          --side: #0e1626
+        }
 
-    :root[data-theme=light] {
-      --bg: #f4f6fb;
-      --panel: #fff;
-      --panel2: #f1f5f9;
-      --text: #172033;
-      --muted: #64748b;
-      --line: #e5e7eb
-    }
+        :root[data-theme=light] {
+          --bg: #f4f6fb;
+          --panel: #fff;
+          --panel2: #f1f5f9;
+          --text: #172033;
+          --muted: #64748b;
+          --line: #e5e7eb
+        }
 
-    * {
-      box-sizing: border-box
-    }
+        * {
+          box-sizing: border-box
+        }
 
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text)
-    }
+        body {
+          margin: 0;
+          font-family: "Segoe UI", Arial, sans-serif;
+          background: var(--bg);
+          color: var(--text)
+        }
 
-    .layout {
-      display: flex;
-      min-height: 100vh
-    }
+        .layout {
+          display: flex;
+          min-height: 100vh
+        }
 
-    aside {
-      width: 225px;
-      background: var(--side);
-      color: #cbd5e1;
-      padding: 24px 14px;
-      flex-shrink: 0
-    }
+        aside {
+          width: 225px;
+          background: var(--side);
+          color: #cbd5e1;
+          padding: 24px 14px;
+          flex-shrink: 0
+        }
 
-    aside h2 {
-      font-size: 19px;
-      margin: 0 8px 30px;
-      color: #fff
-    }
+        aside h2 {
+          font-size: 19px;
+          margin: 0 8px 30px;
+          color: #fff
+        }
 
-    aside a {
-      display: block;
-      padding: 12px 14px;
-      color: #9fb0c8;
-      border-radius: 8px;
-      text-decoration: none;
-      margin-bottom: 4px;
-      border-left: 3px solid transparent
-    }
+        aside a {
+          display: block;
+          padding: 12px 14px;
+          color: #9fb0c8;
+          border-radius: 8px;
+          text-decoration: none;
+          margin-bottom: 4px;
+          border-left: 3px solid transparent
+        }
 
-    aside a:hover {
-      background: #16233a
-    }
+        aside a:hover {
+          background: #16233a
+        }
 
-    aside a.active {
-      background: #16233a;
-      color: #fff;
-      border-left-color: var(--accent)
-    }
+        aside a.active {
+          background: #16233a;
+          color: #fff;
+          border-left-color: var(--accent)
+        }
 
-    main {
-      flex: 1;
-      padding: 28px 32px;
-      min-width: 0
-    }
+        main {
+          flex: 1;
+          padding: 28px 32px;
+          min-width: 0
+        }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-bottom: 24px
-    }
+        header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          flex-wrap: wrap;
+          margin-bottom: 24px
+        }
 
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 26px
-    }
+        header h1 {
+          margin: 0 0 6px;
+          font-size: 26px
+        }
 
-    .muted {
-      color: var(--muted);
-      font-size: 14px
-    }
+        .muted {
+          color: var(--muted);
+          font-size: 14px
+        }
 
-    .grid {
-      display: grid;
-      gap: 16px
-    }
+        .grid {
+          display: grid;
+          gap: 16px
+        }
 
-    .g4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr))
-    }
+        .g4 {
+          grid-template-columns: repeat(4, minmax(0, 1fr))
+        }
 
-    .g3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr))
-    }
+        .g3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
 
-    .g2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr))
-    }
+        .g2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
 
-    .card,
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px
-    }
+        .card,
+        .panel {
+          background: var(--panel);
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          padding: 20px
+        }
 
-    .panel {
-      margin-top: 16px;
-      overflow-x: auto
-    }
+        .panel {
+          margin-top: 16px;
+          overflow-x: auto
+        }
 
-    .panel h2 {
-      font-size: 17px;
-      margin: 0 0 4px
-    }
+        .panel h2 {
+          font-size: 17px;
+          margin: 0 0 4px
+        }
 
-    .card .num {
-      font-size: 32px;
-      font-weight: 700;
-      margin: 8px 0 0
-    }
+        .card .num {
+          font-size: 32px;
+          font-weight: 700;
+          margin: 8px 0 0
+        }
 
-    .card .sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px
-    }
+        .card .sub {
+          font-size: 13px;
+          color: var(--muted);
+          margin-top: 4px
+        }
 
-    .mod .trip {
-      font-size: 24px;
-      font-weight: 700;
-      margin: 6px 0
-    }
+        .mod .trip {
+          font-size: 24px;
+          font-weight: 700;
+          margin: 6px 0
+        }
 
-    .green {
-      color: var(--green)
-    }
+        .green {
+          color: var(--green)
+        }
 
-    .red {
-      color: var(--red)
-    }
+        .red {
+          color: var(--red)
+        }
 
-    .amber {
-      color: var(--amber)
-    }
+        .amber {
+          color: var(--amber)
+        }
 
-    .blue {
-      color: var(--accent)
-    }
+        .blue {
+          color: var(--accent)
+        }
 
-    table {
-      width: 100%;
-      border-collapse: collapse
-    }
+        table {
+          width: 100%;
+          border-collapse: collapse
+        }
 
-    th,
-    td {
-      padding: 13px 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--line)
-    }
+        th,
+        td {
+          padding: 13px 10px;
+          text-align: left;
+          border-bottom: 1px solid var(--line)
+        }
 
-    th {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600
-    }
+        th {
+          color: var(--muted);
+          font-size: 13px;
+          font-weight: 600
+        }
 
-    tbody tr:last-child td {
-      border-bottom: 0
-    }
+        tbody tr:last-child td {
+          border-bottom: 0
+        }
 
-    tr.click {
-      cursor: pointer
-    }
+        tr.click {
+          cursor: pointer
+        }
 
-    tr.click:hover td,
-    tr.sel td {
-      background: var(--panel2)
-    }
+        tr.click:hover td,
+        tr.sel td {
+          background: var(--panel2)
+        }
 
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 20px;
-      padding: 5px 10px;
-      display: inline-block;
-      letter-spacing: .3px
-    }
+        .pill {
+          font-size: 11px;
+          font-weight: 700;
+          border-radius: 20px;
+          padding: 5px 10px;
+          display: inline-block;
+          letter-spacing: .3px
+        }
 
-    .PASS {
-      background: #22c55e26;
-      color: var(--green)
-    }
+        .PASS {
+          background: #22c55e26;
+          color: var(--green)
+        }
 
-    .FAIL {
-      background: #ef444426;
-      color: var(--red)
-    }
+        .FAIL {
+          background: #ef444426;
+          color: var(--red)
+        }
 
-    .SKIP {
-      background: #f59e0b26;
-      color: var(--amber)
-    }
+        .SKIP {
+          background: #f59e0b26;
+          color: var(--amber)
+        }
 
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 14px
-    }
+        button {
+          background: var(--accent);
+          color: #fff;
+          border: 0;
+          padding: 11px 18px;
+          border-radius: 8px;
+          font-weight: 600;
+          cursor: pointer;
+          font-size: 14px
+        }
 
-    button:hover {
-      filter: brightness(1.12)
-    }
+        button:hover {
+          filter: brightness(1.12)
+        }
 
-    button.ghost {
-      background: var(--panel2);
-      color: var(--text)
-    }
+        button.ghost {
+          background: var(--panel2);
+          color: var(--text)
+        }
 
-    input[type=search],
-    select {
-      padding: 10px 14px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--panel);
-      color: var(--text);
-      font-size: 14px
-    }
+        input[type=search],
+        select {
+          padding: 10px 14px;
+          border: 1px solid var(--line);
+          border-radius: 20px;
+          background: var(--panel);
+          color: var(--text);
+          font-size: 14px
+        }
 
-    input[type=search] {
-      min-width: 240px
-    }
+        input[type=search] {
+          min-width: 240px
+        }
 
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin: 14px 0
-    }
+        .toolbar {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          align-items: center;
+          margin: 14px 0
+        }
 
-    a {
-      color: var(--accent)
-    }
+        a {
+          color: var(--accent)
+        }
 
-    .legend {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 8px;
-      flex-wrap: wrap
-    }
+        .legend {
+          display: flex;
+          gap: 16px;
+          justify-content: center;
+          font-size: 13px;
+          color: var(--muted);
+          margin-top: 8px;
+          flex-wrap: wrap
+        }
 
-    .legend i {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-right: 6px
-    }
+        .legend i {
+          display: inline-block;
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          margin-right: 6px
+        }
 
-    .split {
-      display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
-      gap: 16px;
-      margin-top: 0
-    }
+        .split {
+          display: grid;
+          grid-template-columns: 340px minmax(0, 1fr);
+          gap: 16px;
+          margin-top: 0
+        }
 
-    .list .item {
-      padding: 12px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
-      border: 1px solid transparent
-    }
+        .list .item {
+          padding: 12px 14px;
+          border-radius: 8px;
+          cursor: pointer;
+          display: flex;
+          justify-content: space-between;
+          gap: 10px;
+          align-items: center;
+          border: 1px solid transparent
+        }
 
-    .list .item:hover,
-    .list .item.sel {
-      background: var(--panel2);
-      border-color: var(--line)
-    }
+        .list .item:hover,
+        .list .item.sel {
+          background: var(--panel2);
+          border-color: var(--line)
+        }
 
-    .errbox {
-      border-left: 4px solid var(--red);
-      background: var(--panel2);
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin: 14px 0;
-      word-break: break-word
-    }
+        .errbox {
+          border-left: 4px solid var(--red);
+          background: var(--panel2);
+          padding: 14px 16px;
+          border-radius: 8px;
+          margin: 14px 0;
+          word-break: break-word
+        }
 
-    .meta {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin: 16px 0
-    }
+        .meta {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 14px;
+          margin: 16px 0
+        }
 
-    .meta b {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 4px
-    }
+        .meta b {
+          display: block;
+          font-size: 12px;
+          color: var(--muted);
+          font-weight: 600;
+          margin-bottom: 4px
+        }
 
-    .shot {
-      max-width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--line)
-    }
+        .shot {
+          max-width: 100%;
+          border-radius: 8px;
+          border: 1px solid var(--line)
+        }
 
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-      flex-wrap: wrap
-    }
+        .row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 20px;
+          padding: 16px 0;
+          border-bottom: 1px solid var(--line);
+          flex-wrap: wrap
+        }
 
-    .row:last-child {
-      border: 0
-    }
+        .row:last-child {
+          border: 0
+        }
 
-    .empty {
-      padding: 30px;
-      text-align: center;
-      color: var(--muted)
-    }
+        .empty {
+          padding: 30px;
+          text-align: center;
+          color: var(--muted)
+        }
 
-    @media(max-width:1000px) {
-      .g4 {
-        grid-template-columns: repeat(2, 1fr)
-      }
+        /* ---------- Responsive ---------- */
+        .card { min-width: 0 }
+        td:first-child, .list .item > div, header > div, .panel h2, .card h2 { overflow-wrap: anywhere }
+        .pill, td.blue { white-space: nowrap }
+        .dash-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-top: 16px }
+        a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible,
+        tr.click:focus-visible, .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 
-      .g3,
-      .g2,
-      .split {
-        grid-template-columns: 1fr
-      }
+        @media (min-width: 761px) {
+          aside { position: sticky; top: 0; height: 100vh; overflow-y: auto }
+        }
 
-      aside {
-        width: 170px
-      }
+        #menuButton { display: none }
+        .status { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 16px; border-left: 5px solid var(--muted) }
+        .status.ok { border-left-color: var(--green) }
+        .status.bad { border-left-color: var(--red) }
+        .status.warn { border-left-color: var(--amber) }
+        .bar { height: 8px; border-radius: 8px; background: var(--line); overflow: hidden; margin-top: 10px }
+        .bar i { display: block; height: 100%; background: var(--green) }
+        .line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+        .line:last-child { border: 0 }
+        .line span { min-width: 0; overflow-wrap: anywhere }
+        .line b { text-align: right }
 
-      main {
-        padding: 20px
-      }
-    }
+        /* Tablet */
+        @media (max-width: 1100px) {
+          .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+          .g2, .split, .dash-row { grid-template-columns: minmax(0, 1fr) }
+          aside { width: 175px }
+          main { padding: 20px }
+        }
 
-    @media(max-width:600px) {
-      .layout {
-        display: block
-      }
+        /* Phone and small tablet: top navigation, tables become cards */
+        @media (max-width: 760px) {
+          .layout { display: block }
+          aside {
+            position: sticky; top: 0; z-index: 10; width: 100%; padding: 8px 12px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid #223049
+          }
+          aside h2 { margin: 0; font-size: 17px }
+          #menuButton { display: block; width: 44px; padding: 0; font-size: 26px; line-height: 1; background: transparent }
+          #menu {
+            display: none; position: absolute; top: calc(100% + 4px); right: 8px; width: 230px; padding: 6px;
+            background: var(--side); border: 1px solid #223049; border-radius: 12px; box-shadow: 0 12px 32px #0008;
+            max-height: calc(100vh - 80px); overflow-y: auto
+          }
+          #menu.open { display: block }
+          #menu a { padding: 13px 14px; margin: 0 }
+          main { padding: 16px 12px calc(24px + env(safe-area-inset-bottom)) }
+          header { flex-wrap: nowrap; align-items: flex-start; margin-bottom: 16px }
+          header h1 { font-size: 21px }
+          .card, .panel { padding: 14px }
+          .grid { gap: 10px }
+          .card .num { font-size: 27px }
 
-      aside {
-        width: 100%
-      }
+          button, select, input[type=search] { min-height: 44px }
+          select, input[type=search] { font-size: 16px } /* stops iOS zoom on focus */
+          input[type=search] { min-width: 0; width: 100% }
+          .toolbar select { flex: 1; min-width: 0 }
+          .toolbar button { width: 100% }
 
-      .meta {
-        grid-template-columns: 1fr 1fr
-      }
-    }
-  </style>
+          table, tbody { display: block }
+          thead { display: none }
+          tbody tr {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px;
+            padding: 12px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px
+          }
+          tbody td { display: block; padding: 0; border: 0 }
+          tbody td:first-child, tbody td[colspan] { grid-column: 1 / -1; font-weight: 600 }
+          tbody td[data-label]::before {
+            content: attr(data-label); display: block; font-size: 11px; font-weight: 600;
+            color: var(--muted); margin-bottom: 2px
+          }
+          tr.click:hover td, tr.sel td { background: none }
+          tr.click:active, tr.sel { background: var(--panel2) }
+
+          .list { max-height: 40vh; overflow-y: auto; padding: 8px }
+          #detail { scroll-margin-top: 70px }
+        }
+
+        @media (max-width: 420px) {
+          .g3 { grid-template-columns: minmax(0, 1fr) }
+          .meta { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+        }
+    </style>
 </head>
 
 <body>
 <div class="layout">
-  <aside>
-    <h2>⚡ Control Center</h2>
-    <a href="#dashboard" data-v="dashboard">▦ Dashboard</a>
-    <a href="#cases" data-v="cases">✓ Test Cases</a>
-    <a href="#runs" data-v="runs">◷ Test Runs</a>
-    <a href="#reports" data-v="reports">▤ Reports</a>
-    <a href="#settings" data-v="settings">⚙ Settings</a>
-  </aside>
-  <main>
-    <header>
-      <div>
-        <h1 id="title"></h1>
-        <div class="muted" id="subtitle"></div>
-      </div>
-      <button id="refreshButton">Refresh</button>
-    </header>
-    <div id="view"></div>
-  </main>
+    <aside>
+        <h2>⚡ Control Center</h2>
+        <button id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">⋮
+        </button>
+        <nav id="menu">
+            <a href="#dashboard" data-v="dashboard">▦ Dashboard</a>
+            <a href="#cases" data-v="cases">✓ Test Cases</a>
+            <a href="#runs" data-v="runs">◷ Test Runs</a>
+            <a href="#reports" data-v="reports">▤ Reports</a>
+            <a href="#settings" data-v="settings">⚙ Settings</a>
+        </nav>
+    </aside>
+    <main>
+        <header>
+            <div>
+                <h1 id="title"></h1>
+                <div class="muted" id="subtitle"></div>
+            </div>
+            <button id="refreshButton">Refresh</button>
+        </header>
+        <div id="view"></div>
+    </main>
 </div>
 <script>
-  const $ = s => document.querySelector(s);
-  function el(tag, props, ...kids) {const e = document.createElement(tag); Object.assign(e, props || {}); e.append(...kids.flat().filter(k => k != null)); return e}
-  const NS = "http://www.w3.org/2000/svg";
-  function sv(tag, a, ...kids) {const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e}
-  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+    const $ = s => document.querySelector(s);
+    function el(tag, props, ...kids) {const e = document.createElement(tag); Object.assign(e, props || {}); e.append(...kids.flat().filter(k => k != null)); return e}
+    const NS = "http://www.w3.org/2000/svg";
+    function sv(tag, a, ...kids) {const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e}
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 
-  let results = null, runs = [], loadError = "", selRun = null, selTest = null;
-  const F = {q: "", module: "All", status: "All"};
-  const defaults = {refresh: "0", theme: "dark", shots: true, failOnly: false};
-  let settings = Object.assign({}, defaults);
-  try {Object.assign(settings, JSON.parse(localStorage.getItem("ccSettings") || "{}"))} catch (e) { }
-  const save = () => {try {localStorage.setItem("ccSettings", JSON.stringify(settings))} catch (e) { } };
+    let results = null, runs = [], loadError = "", selRun = null, selTest = null;
+    const F = {q: "", module: "All", status: "All"};
+    const defaults = {refresh: "0", theme: "dark", shots: true, failOnly: false};
+    let settings = Object.assign({}, defaults);
+    try {Object.assign(settings, JSON.parse(localStorage.getItem("ccSettings") || "{}"))} catch (e) { }
+    const save = () => {try {localStorage.setItem("ccSettings", JSON.stringify(settings))} catch (e) { } };
 
-  function moduleOf(t) {if (t.module) return t.module; const n = t.name.toLowerCase(); if (n.includes("checkout")) return "Checkout"; if (n.includes("cart") || n.includes("product")) return "Cart"; return "Login"}
-  const DESC = {validLoginTest: "Logs in with valid credentials and checks the products page opens.", invalidLoginTest: "Logs in with wrong credentials and checks the error message.", addProductToCartTest: "Adds one product and checks the cart count.", multipleProductsInCartTest: "Adds several products and checks every item is in the cart.", removeProductFromCartTest: "Removes a product and checks it leaves the cart.", completeCheckoutTest: "Completes checkout and checks the order confirmation."};
-  const descOf = t => t.description || DESC[t.name] || "Automated " + moduleOf(t) + " test.";
-  const rate = (p, t) => t ? ((p / t) * 100).toFixed(1) : "0.0";
-  const skipped = r => r.skipped ?? Math.max(0, r.total - r.passed - r.failed);
-  const pill = s => el("span", {className: "pill " + s, textContent: s});
-  const tests = () => (results && results.tests) || [];
-  const dur = t => (t.durationMs / 1000).toFixed(2) + " s";
-  const th = (...h) => el("thead", {}, el("tr", {}, h.map(x => el("th", {textContent: x}))));
-  const stat = (label, val, cls, sub) => el("div", {className: "card"}, el("div", {className: "muted", textContent: label}), el("div", {className: "num " + (cls || ""), textContent: val}), sub ? el("div", {className: "sub", textContent: sub}) : null);
-  const panel = (title, sub, ...kids) => el("section", {className: "panel"}, el("h2", {textContent: title}), sub ? el("div", {className: "muted", textContent: sub}) : null, ...kids);
-  const legend = items => el("div", {className: "legend"}, items.map(([c, l]) => el("span", {}, el("i", {style: "background:" + c}), l)));
-  const empty = m => el("div", {className: "empty", textContent: m});
-  const latest = () => {const r = results || {total: 0, passed: 0, failed: 0}; return {total: r.total, passed: r.passed, failed: r.failed, skipped: skipped(r)}};
-  function inspect(name) {selTest = name; if (location.hash === "#reports") render(); else location.hash = "reports"}
+    function moduleOf(t) {if (t.module) return t.module; const n = t.name.toLowerCase(); if (n.includes("checkout")) return "Checkout"; if (n.includes("cart") || n.includes("product")) return "Cart"; return "Login"}
+    const DESC = {validLoginTest: "Logs in with valid credentials and checks the products page opens.", invalidLoginTest: "Logs in with wrong credentials and checks the error message.", addProductToCartTest: "Adds one product and checks the cart count.", multipleProductsInCartTest: "Adds several products and checks every item is in the cart.", removeProductFromCartTest: "Removes a product and checks it leaves the cart.", completeCheckoutTest: "Completes checkout and checks the order confirmation."};
+    const descOf = t => t.description || DESC[t.name] || "Automated " + moduleOf(t) + " test.";
+    const rate = (p, t) => t ? ((p / t) * 100).toFixed(1) : "0.0";
+    const skipped = r => r.skipped ?? Math.max(0, r.total - r.passed - r.failed);
+    const pill = s => el("span", {className: "pill " + s, textContent: s});
+    const tests = () => (results && results.tests) || [];
+    const dur = t => (t.durationMs / 1000).toFixed(2) + " s";
+    const th = (...h) => el("thead", {}, el("tr", {}, h.map(x => el("th", {textContent: x}))));
+    const stat = (label, val, cls, sub) => el("div", {className: "card"}, el("div", {className: "muted", textContent: label}), el("div", {className: "num " + (cls || ""), textContent: val}), sub ? el("div", {className: "sub", textContent: sub}) : null);
+    const panel = (title, sub, ...kids) => el("section", {className: "panel"}, el("h2", {textContent: title}), sub ? el("div", {className: "muted", textContent: sub}) : null, ...kids);
+    const legend = items => el("div", {className: "legend"}, items.map(([c, l]) => el("span", {}, el("i", {style: "background:" + c}), l)));
+    const empty = m => el("div", {className: "empty", textContent: m});
+    const latest = () => {const r = results || {total: 0, passed: 0, failed: 0}; return {total: r.total, passed: r.passed, failed: r.failed, skipped: skipped(r)}};
+    function inspect(name) {selTest = name; if (location.hash === "#reports") render(); else location.hash = "reports"}
 
-  /* charts */
-  function lineChart(rs) {
-    const W = 600, H = 230, L = 38, R = 12, T = 12, B = 28, n = rs.length;
-    const g = sv("svg", {viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Pass rate over time"});
-    const Y = v => T + (H - T - B) * (1 - v / 100), X = i => n > 1 ? L + (W - L - R) * i / (n - 1) : (L + W - R) / 2;
-    [0, 25, 50, 75, 100].forEach(v => g.append(sv("line", {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "var(--line)"}), sv("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 11}, v)));
-    const pts = rs.map((r, i) => [X(i), Y(+rate(r.passed, r.total))]);
-    g.append(sv("polyline", {points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: "var(--accent)", "stroke-width": 2.5}));
-    pts.forEach((p, i) => g.append(sv("circle", {cx: p[0], cy: p[1], r: 4, fill: rs[i].failed ? "var(--red)" : "var(--accent)"}, sv("title", {}, rs[i].timestamp + " — " + rate(rs[i].passed, rs[i].total) + "%"))));
-    [0, n - 1].forEach(i => {if (rs[i]) g.append(sv("text", {x: X(i), y: H - 8, "text-anchor": i ? "end" : "start", fill: "var(--muted)", "font-size": 11}, rs[i].timestamp.slice(5, 16)))});
-    return g
-  }
-  function barChart(rs) {
-    const W = 600, H = 230, L = 38, R = 12, T = 12, B = 28, n = rs.length, max = Math.max(1, ...rs.map(r => r.total)), bw = (W - L - R) / n;
-    const g = sv("svg", {viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Passed vs failed per run"});
-    const h = v => (H - T - B) * v / max;
-    g.append(sv("line", {x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "var(--line)"}), sv("text", {x: L - 6, y: T + 8, "text-anchor": "end", fill: "var(--muted)", "font-size": 11}, max), sv("text", {x: L - 6, y: H - B, "text-anchor": "end", fill: "var(--muted)", "font-size": 11}, 0));
-    rs.forEach((r, i) => {
-      const x = L + i * bw + bw * .12, w = bw * .36;
-      g.append(sv("rect", {x, y: H - B - h(r.passed), width: w, height: h(r.passed), fill: "var(--accent)", rx: 2}, sv("title", {}, r.timestamp + ": " + r.passed + " passed")),
-        sv("rect", {x: x + w + 2, y: H - B - h(r.failed), width: w, height: h(r.failed), fill: "var(--orange)", rx: 2}, sv("title", {}, r.timestamp + ": " + r.failed + " failed")))
-    });
-    [0, n - 1].forEach(i => {if (rs[i]) g.append(sv("text", {x: L + i * bw + bw / 2, y: H - 8, "text-anchor": i ? "end" : "start", fill: "var(--muted)", "font-size": 11}, rs[i].timestamp.slice(5, 16)))});
-    return g
-  }
-  function donut(p, f, k) {
-    const r = 54, C = 2 * Math.PI * r, tot = (p + f + k) || 1; let acc = 0;
-    const g = sv("svg", {viewBox: "0 0 140 140", width: "190", style: "display:block;margin:0 auto", role: "img", "aria-label": "Result split"});
-    g.append(sv("circle", {cx: 70, cy: 70, r, fill: "none", stroke: "var(--line)", "stroke-width": 16}));
-    [[p, "var(--green)"], [f, "var(--red)"], [k, "var(--amber)"]].forEach(([v, c]) => {
-      if (!v) return; const len = C * v / tot;
-      g.append(sv("circle", {cx: 70, cy: 70, r, fill: "none", stroke: c, "stroke-width": 16, "stroke-dasharray": len + " " + (C - len), "stroke-dashoffset": -acc, transform: "rotate(-90 70 70)"})); acc += len
-    });
-    g.append(sv("text", {x: 70, y: 68, "text-anchor": "middle", fill: "var(--text)", "font-size": 22, "font-weight": 700}, rate(p, p + f + k) + "%"), sv("text", {x: 70, y: 86, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11}, "pass rate"));
-    return g
-  }
-  const chartLegend = () => legend([["var(--accent)", "Passed"], ["var(--orange)", "Failed"]]);
-
-  async function getJSON(u) {const r = await fetch(u + "?t=" + Date.now()); if (!r.ok) throw new Error(u); return r.json()}
-  async function loadData() {
-    loadError = "";
-    try {results = await getJSON("test-results.json")} catch (e) {loadError = "Could not load results. Run the tests first and serve this dashboard over localhost."}
-    try {runs = (await getJSON("test-history.json")).runs || []} catch (e) {runs = []}
-    render()
-  }
-
-  /* tables */
-  function testTable(list, showDesc) {
-    const tb = el("tbody");
-    list.forEach(t => {
-      const tr = el("tr", {className: "click"},
-        el("td", {}, el("div", {textContent: t.name}), showDesc ? el("div", {className: "muted", style: "font-size:12px;margin-top:3px", textContent: descOf(t)}) : null),
-        el("td", {textContent: moduleOf(t)}), el("td", {textContent: dur(t)}), el("td", {}, pill(t.status)),
-        el("td", {className: "blue", textContent: t.status === "FAIL" ? "Investigate" : "Details"}));
-      tr.addEventListener("click", () => inspect(t.name)); tb.append(tr)
-    });
-    if (!list.length) tb.append(el("tr", {}, el("td", {colSpan: 5, className: "muted", textContent: "No test cases match your filters."})));
-    return el("table", {}, th("Test Name", "Module", "Duration", "Status", ""), tb)
-  }
-
-  const views = {
-    dashboard() {
-      const o = el("div"), r = latest();
-      o.append(el("section", {className: "grid g4"}, stat("Total Tests", r.total), stat("Passed", r.passed, "green", rate(r.passed, r.total) + "% pass rate"), stat("Failed", r.failed, "red"), stat("Skipped", r.skipped, "amber")));
-      const mods = el("section", {className: "grid g3", style: "margin-top:16px"});
-      ["Login", "Cart", "Checkout"].forEach(m => {
-        const ts = tests().filter(t => moduleOf(t) === m), c = s => ts.filter(t => t.status === s).length;
-        mods.append(el("div", {className: "card mod"}, el("div", {className: "muted", textContent: m + " module"}),
-          el("div", {className: "trip"}, el("span", {className: "green", textContent: c("PASS")}), el("span", {className: "muted", textContent: " - "}), el("span", {className: "red", textContent: c("FAIL")}), el("span", {className: "muted", textContent: " - "}), el("span", {className: "amber", textContent: c("SKIP")})),
-          el("div", {className: "sub", textContent: ts.length ? "passed - failed - skipped (" + ts.length + " tests)" : "No tests in this module"})))
-      });
-      o.append(mods);
-      const row = el("section", {className: "grid", style: "grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:16px"});
-      const last = runs.slice(-15);
-      row.append(el("div", {className: "card"}, el("h2", {textContent: "Pass rate over time", style: "font-size:17px;margin:0 0 4px"}), el("div", {className: "muted", textContent: last.length ? "Last " + last.length + " runs. Red dots had failures." : "No history yet."}), last.length ? lineChart(last) : empty("Run the tests to build history.")),
-        el("div", {className: "card"}, el("h2", {textContent: "Latest run", style: "font-size:17px;margin:0 0 14px"}), donut(r.passed, r.failed, r.skipped), legend([["var(--green)", "Passed"], ["var(--red)", "Failed"], ["var(--amber)", "Skipped"]])));
-      o.append(row);
-      o.append(panel("Recent Test Executions", loadError || "Live results from your TestNG execution. Select a test to inspect it.", testTable(tests().slice(0, 8))));
-      return o
-    },
-
-    cases() {
-      const o = panel("All test cases", ""), tb = el("div"), count = el("div", {className: "muted"});
-      const draw = () => {
-        const list = tests().filter(t => t.name.toLowerCase().includes(F.q.toLowerCase()) && (F.module === "All" || moduleOf(t) === F.module) && (F.status === "All" || t.status === F.status));
-        tb.replaceChildren(testTable(list, true)); count.textContent = "Showing " + list.length + " of " + tests().length + " test cases. Status is from the latest run."
-      };
-      const q = el("input", {type: "search", placeholder: "Search by test name", value: F.q}); q.addEventListener("input", () => {F.q = q.value; draw()});
-      const mk = (key, opts) => {const s = el("select", {}, opts.map(([v, l]) => el("option", {value: v, textContent: l, selected: F[key] === v}))); s.addEventListener("change", () => {F[key] = s.value; draw()}); return s};
-      o.append(el("div", {className: "toolbar"}, q, mk("module", [["All", "All modules"], ["Login", "Login"], ["Cart", "Cart"], ["Checkout", "Checkout"]]), mk("status", [["All", "All statuses"], ["PASS", "Passed"], ["FAIL", "Failed"], ["SKIP", "Skipped"]])), count, tb);
-      draw(); return o
-    },
-
-    runs() {
-      const o = el("div"), n = runs.length;
-      if (!n) {o.append(panel("No runs yet", "Run the tests to start recording execution history.")); return o}
-      const rates = runs.map(r => +rate(r.passed, r.total)), lastR = rates[n - 1], prevR = n > 1 ? rates[n - 2] : null;
-      const d = prevR === null ? null : (lastR - prevR).toFixed(1);
-      o.append(el("section", {className: "grid g4"}, stat("Runs recorded", n), stat("Average pass rate", (rates.reduce((a, b) => a + b, 0) / n).toFixed(1) + "%", "blue"),
-        stat("Latest vs previous", d === null ? "—" : (d > 0 ? "+" : "") + d + "%", d > 0 ? "green" : d < 0 ? "red" : "", lastR + "% latest"), stat("Runs with failures", runs.filter(r => r.failed).length, "red")));
-      const last = runs.slice(-15);
-      o.append(el("section", {className: "grid g2", style: "margin-top:16px"},
-        el("div", {className: "card"}, el("h2", {textContent: "Pass rate trend", style: "font-size:17px;margin:0 0 4px"}), el("div", {className: "muted", textContent: "Last " + last.length + " runs"}), lineChart(last)),
-        el("div", {className: "card"}, el("h2", {textContent: "Passed vs failed", style: "font-size:17px;margin:0 0 4px"}), el("div", {className: "muted", textContent: "Tests per run"}), barChart(last), chartLegend())));
-      const tb = el("tbody"), list = [...runs].reverse();
-      list.forEach((run, i) => {
-        const prev = list[i + 1], dd = prev ? (rate(run.passed, run.total) - rate(prev.passed, prev.total)).toFixed(1) : null;
-        const tr = el("tr", {className: "click" + (selRun === run ? " sel" : "")}, el("td", {textContent: run.timestamp}), el("td", {textContent: run.total}), el("td", {className: "green", textContent: run.passed}), el("td", {className: "red", textContent: run.failed}), el("td", {className: "amber", textContent: skipped(run)}), el("td", {textContent: rate(run.passed, run.total) + "%"}),
-          el("td", {className: dd > 0 ? "green" : dd < 0 ? "red" : "muted", textContent: dd === null ? "—" : (dd > 0 ? "+" : "") + dd + "%"}));
-        tr.addEventListener("click", () => {selRun = run; render()}); tb.append(tr)
-      });
-      o.append(panel("Execution history", "Select a run to see its details. The last column compares each run with the one before it.", el("table", {style: "margin-top:10px"}, th("Run Time", "Total", "Passed", "Failed", "Skipped", "Pass Rate", "vs previous"), tb)));
-      if (selRun) {
-        const r = selRun, p = panel("Run on " + r.timestamp, "", el("section", {className: "grid g2", style: "margin-top:12px;align-items:center"}, donut(r.passed, r.failed, skipped(r)),
-          el("div", {}, el("p", {}, "Passed: ", el("b", {className: "green", textContent: r.passed})), el("p", {}, "Failed: ", el("b", {className: "red", textContent: r.failed})), el("p", {}, "Skipped: ", el("b", {className: "amber", textContent: skipped(r)})))));
-        if (r.tests && r.tests.length) {const b = el("tbody"); r.tests.forEach(t => b.append(el("tr", {}, el("td", {textContent: t.name}), el("td", {textContent: moduleOf(t)}), el("td", {}, pill(t.status))))); p.append(el("table", {style: "margin-top:16px"}, th("Test Name", "Module", "Status"), b))}
-        else p.append(el("p", {className: "muted", textContent: "This run only saved totals. Save a tests list with each run in test-history.json to see which tests passed or failed."}));
-        o.append(p)
-      }
-      return o
-    },
-
-    reports() {
-      const o = el("div"), ts = [...tests()].sort((a, b) => (b.status === "FAIL") - (a.status === "FAIL"));
-      const r = latest(), bar = el("div", {className: "toolbar", style: "margin-top:0"}, el("span", {className: "muted", textContent: r.failed + " failed, " + r.passed + " passed, " + r.skipped + " skipped in the latest run."}));
-      const dl = el("button", {textContent: "Download HTML report"}); dl.addEventListener("click", downloadReport); bar.append(dl); o.append(bar);
-      if (!ts.length) {o.append(panel("No results", "Run the tests, then come back to investigate.")); return o}
-      let t = ts.find(x => x.name === selTest) || ts[0];
-      const list = el("div", {className: "card list"});
-      ts.forEach(x => {
-        const it = el("div", {className: "item" + (x === t ? " sel" : "")}, el("div", {}, el("div", {textContent: x.name}), el("div", {className: "muted", style: "font-size:12px", textContent: moduleOf(x)})), pill(x.status));
-        it.addEventListener("click", () => {selTest = x.name; render()}); list.append(it)
-      });
-      const d = el("div", {className: "card"}, el("h2", {textContent: t.name, style: "margin:0 0 8px;font-size:20px"}), pill(t.status),
-        el("div", {className: "muted", style: "margin-top:10px", textContent: descOf(t)}),
-        el("div", {className: "meta"}, el("div", {}, el("b", {textContent: "Module"}), moduleOf(t)), el("div", {}, el("b", {textContent: "Duration"}), dur(t)), el("div", {}, el("b", {textContent: "Status"}), t.status)));
-      if (t.status === "FAIL") d.append(el("b", {textContent: "Error message"}), el("div", {className: "errbox red", textContent: t.failureMessage || "No failure message was recorded."}));
-      else d.append(el("div", {className: "muted", textContent: t.status === "PASS" ? "This test passed. There are no errors to show." : "This test was skipped."}));
-      d.append(el("div", {style: "margin-top:16px"}, el("b", {textContent: "Screenshot"})));
-      if (t.screenshotPath) {
-        const box = el("div", {style: "margin-top:10px"}), img = el("img", {className: "shot", src: t.screenshotPath, alt: "Screenshot for " + t.name});
-        img.onerror = () => box.replaceChildren(el("div", {className: "muted", textContent: "Screenshot file could not be loaded from " + t.screenshotPath}));
-        box.append(img, el("div", {style: "margin-top:8px"}, el("a", {href: t.screenshotPath, target: "_blank", textContent: "Open full size"}))); d.append(box)
-      }
-      else d.append(el("div", {className: "muted", style: "margin-top:8px", textContent: "No screenshot was captured for this test."}));
-      o.append(el("section", {className: "split"}, list, d)); return o
-    },
-
-    settings() {
-      const o = panel("Dashboard", "");
-      const row = (t, h, c) => el("div", {className: "row"}, el("div", {}, el("strong", {textContent: t}), el("div", {className: "muted", textContent: h})), c);
-      const sel = (k, opts, after) => {const s = el("select", {}, opts.map(([v, l]) => el("option", {value: v, textContent: l, selected: String(settings[k]) === v}))); s.addEventListener("change", () => {settings[k] = s.value; save(); after && after()}); return s};
-      const chk = k => {const c = el("input", {type: "checkbox", checked: !!settings[k], style: "width:20px;height:20px"}); c.addEventListener("change", () => {settings[k] = c.checked; save()}); return c};
-      const rb = el("button", {className: "ghost", textContent: "Reset"}); rb.addEventListener("click", () => {settings = Object.assign({}, defaults); save(); applyTheme(); setupTimer(); render()});
-      o.append(row("Auto refresh", "How often results reload on their own.", sel("refresh", [["0", "Off"], ["10", "Every 10 seconds"], ["30", "Every 30 seconds"], ["60", "Every minute"]], setupTimer)),
-        row("Theme", "Choose dark, light, or match your system.", sel("theme", [["dark", "Dark"], ["light", "Light"], ["auto", "System"]], applyTheme)),
-        el("h2", {textContent: "Report preferences", style: "margin-top:26px"}),
-        row("Include screenshots", "Add screenshots to the downloaded report.", chk("shots")),
-        row("Failed tests only", "Leave passing tests out of the downloaded report.", chk("failOnly")),
-        row("Reset settings", "Restore all settings to their defaults.", rb));
-      return o
+    /* charts */
+    const narrow = matchMedia("(max-width: 760px)");
+    function lineChart(rs) {
+      const W = narrow.matches ? 340 : 600, H = 230, L = 38, R = 12, T = 12, B = 28, n = rs.length;
+      const g = sv("svg", {viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Pass rate over time"});
+      const Y = v => T + (H - T - B) * (1 - v / 100), X = i => n > 1 ? L + (W - L - R) * i / (n - 1) : (L + W - R) / 2;
+      [0, 25, 50, 75, 100].forEach(v => g.append(sv("line", {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "var(--line)"}), sv("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 11}, v)));
+      const pts = rs.map((r, i) => [X(i), Y(+rate(r.passed, r.total))]);
+      g.append(sv("polyline", {points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: "var(--accent)", "stroke-width": 2.5}));
+      pts.forEach((p, i) => g.append(sv("circle", {cx: p[0], cy: p[1], r: 4, fill: rs[i].failed ? "var(--red)" : "var(--accent)"}, sv("title", {}, rs[i].timestamp + " — " + rate(rs[i].passed, rs[i].total) + "%"))));
+      [0, n - 1].forEach(i => {if (rs[i]) g.append(sv("text", {x: X(i), y: H - 8, "text-anchor": i ? "end" : "start", fill: "var(--muted)", "font-size": 11}, rs[i].timestamp.slice(5, 16)))});
+      return g
     }
-  };
-  const titles = {dashboard: ["Automation Dashboard", "E-Commerce Test Automation Suite"], cases: ["Test Cases", "Search, filter and open any automated test"], runs: ["Test Runs", "Execution trends and history"], reports: ["Reports", "Failure investigation and downloadable report"], settings: ["Settings", "Refresh, theme and report options"]};
+    function barChart(rs) {
+      const W = narrow.matches ? 340 : 600, H = 230, L = 38, R = 12, T = 12, B = 28, n = rs.length, max = Math.max(1, ...rs.map(r => r.total)), bw = (W - L - R) / n;
+      const g = sv("svg", {viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Passed vs failed per run"});
+      const h = v => (H - T - B) * v / max;
+      g.append(sv("line", {x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "var(--line)"}), sv("text", {x: L - 6, y: T + 8, "text-anchor": "end", fill: "var(--muted)", "font-size": 11}, max), sv("text", {x: L - 6, y: H - B, "text-anchor": "end", fill: "var(--muted)", "font-size": 11}, 0));
+      rs.forEach((r, i) => {
+        const x = L + i * bw + bw * .12, w = bw * .36;
+        g.append(sv("rect", {x, y: H - B - h(r.passed), width: w, height: h(r.passed), fill: "var(--accent)", rx: 2}, sv("title", {}, r.timestamp + ": " + r.passed + " passed")),
+          sv("rect", {x: x + w + 2, y: H - B - h(r.failed), width: w, height: h(r.failed), fill: "var(--orange)", rx: 2}, sv("title", {}, r.timestamp + ": " + r.failed + " failed")))
+      });
+      [0, n - 1].forEach(i => {if (rs[i]) g.append(sv("text", {x: L + i * bw + bw / 2, y: H - 8, "text-anchor": i ? "end" : "start", fill: "var(--muted)", "font-size": 11}, rs[i].timestamp.slice(5, 16)))});
+      return g
+    }
+    function donut(p, f, k) {
+      const r = 54, C = 2 * Math.PI * r, tot = (p + f + k) || 1; let acc = 0;
+      const g = sv("svg", {viewBox: "0 0 140 140", width: "190", style: "display:block;margin:0 auto;max-width:100%", role: "img", "aria-label": "Result split"});
+      g.append(sv("circle", {cx: 70, cy: 70, r, fill: "none", stroke: "var(--line)", "stroke-width": 16}));
+      [[p, "var(--green)"], [f, "var(--red)"], [k, "var(--amber)"]].forEach(([v, c]) => {
+        if (!v) return; const len = C * v / tot;
+        g.append(sv("circle", {cx: 70, cy: 70, r, fill: "none", stroke: c, "stroke-width": 16, "stroke-dasharray": len + " " + (C - len), "stroke-dashoffset": -acc, transform: "rotate(-90 70 70)"})); acc += len
+      });
+      g.append(sv("text", {x: 70, y: 68, "text-anchor": "middle", fill: "var(--text)", "font-size": 22, "font-weight": 700}, rate(p, p + f + k) + "%"), sv("text", {x: 70, y: 86, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11}, "pass rate"));
+      return g
+    }
+    const chartLegend = () => legend([["var(--accent)", "Passed"], ["var(--orange)", "Failed"]]);
 
+    async function getJSON(u) {const r = await fetch(u + "?t=" + Date.now()); if (!r.ok) throw new Error(u); return r.json()}
+    async function loadData() {
+      loadError = "";
+      try {results = await getJSON("test-results.json")} catch (e) {loadError = "Could not load results. Run the tests first and serve this dashboard over localhost."}
+      try {runs = (await getJSON("test-history.json")).runs || []} catch (e) {runs = []}
+      render()
+    }
 
-async function downloadReport() {
-    const r = latest();
-    const list = tests().filter(
-        t => !settings.failOnly || t.status === "FAIL"
-    );
+    /* insights */
+    const line = (l, v, cls) => el("div", {className: "line"}, el("span", {textContent: l}), el("b", {className: cls || "", textContent: v}));
+    function statusBanner() {
+      const r = latest(), time = tests().reduce((a, t) => a + (t.durationMs || 0), 0) / 1000, last = runs.length ? runs[runs.length - 1].timestamp : "not recorded";
+      const [cls, text] = !r.total ? ["", "No results yet"] : r.failed ? ["bad", "Build failing: " + r.failed + " test(s) need attention"] : r.skipped ? ["warn", "No failures, but " + r.skipped + " test(s) skipped"] : ["ok", "Build passing: all tests passed"];
+      return el("div", {className: "card status " + cls}, el("strong", {textContent: text}), el("span", {className: "muted", textContent: "Last run: " + last + " · Total test time: " + time.toFixed(2) + " s"}))
+    }
+    function flakyTests() {
+      const seen = {};
+      runs.slice(-15).forEach(r => (r.tests || []).forEach(t => (seen[t.name] ||= new Set()).add(t.status)));
+      return Object.keys(seen).filter(n => seen[n].has("PASS") && seen[n].has("FAIL"))
+    }
+    function downloadCSV() {
+      const cell = v => {let x = String(v ?? ""); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'};
+      const rows = [["Test Name", "Module", "Duration (s)", "Status", "Error"], ...tests().map(t => [t.name, moduleOf(t), (t.durationMs / 1000).toFixed(2), t.status, t.failureMessage])];
+      const url = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(cell).join(",")).join("\r\n")], {type: "text/csv"}));
+      const a = el("a", {href: url, download: "test-results.csv"}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000)
+    }
 
-    const rows = await Promise.all(list.map(async t => {
-        let screenshot = "";
+    /* tables */
+    const labelCells = table => {
+      const heads = [...table.querySelectorAll("th")].map(h => h.textContent);
+      table.querySelectorAll("tbody tr").forEach(tr => [...tr.children].forEach((td, i) => {if (i && heads[i]) td.dataset.label = heads[i]}));
+      return table
+    };
+    const clickable = (node, fn) => {
+      node.tabIndex = 0;
+      node.addEventListener("click", fn);
+      node.addEventListener("keydown", e => {if (e.key === "Enter" || e.key === " ") {e.preventDefault(); fn()}})
+    };
+    function testTable(list, showDesc) {
+      const tb = el("tbody");
+      list.forEach(t => {
+        const tr = el("tr", {className: "click"},
+          el("td", {}, el("div", {textContent: t.name}), showDesc ? el("div", {className: "muted", style: "font-size:12px;margin-top:3px", textContent: descOf(t)}) : null),
+          el("td", {textContent: moduleOf(t)}), el("td", {textContent: dur(t)}), el("td", {}, pill(t.status)),
+          el("td", {className: "blue", textContent: t.status === "FAIL" ? "Investigate" : "Details"}));
+        clickable(tr, () => inspect(t.name)); tb.append(tr)
+      });
+      if (!list.length) tb.append(el("tr", {}, el("td", {colSpan: 5, className: "muted", textContent: "No test cases match your filters."})));
+      return labelCells(el("table", {}, th("Test Name", "Module", "Duration", "Status", ""), tb))
+    }
 
-        if (settings.shots && t.screenshotPath) {
-            try {
-                const response = await fetch(t.screenshotPath);
+    const views = {
+      dashboard() {
+        const o = el("div"), r = latest();
+        o.append(statusBanner(), el("section", {className: "grid g4"}, stat("Total Tests", r.total), stat("Passed", r.passed, "green", rate(r.passed, r.total) + "% pass rate"), stat("Failed", r.failed, "red"), stat("Skipped", r.skipped, "amber")));
+        const mods = el("section", {className: "grid g3", style: "margin-top:16px"});
+        ["Login", "Cart", "Checkout"].forEach(m => {
+          const ts = tests().filter(t => moduleOf(t) === m), c = s => ts.filter(t => t.status === s).length;
+          mods.append(el("div", {className: "card mod"}, el("div", {className: "muted", textContent: m + " module"}),
+            el("div", {className: "trip"}, el("span", {className: "green", textContent: c("PASS")}), el("span", {className: "muted", textContent: " - "}), el("span", {className: "red", textContent: c("FAIL")}), el("span", {className: "muted", textContent: " - "}), el("span", {className: "amber", textContent: c("SKIP")})),
+            el("div", {className: "sub", textContent: ts.length ? "passed - failed - skipped (" + ts.length + " tests)" : "No tests in this module"}),
+            el("div", {className: "bar"}, el("i", {style: "width:" + rate(c("PASS"), ts.length) + "%"}))))
+        });
+        o.append(mods);
+        const row = el("section", {className: "grid dash-row"});
+        const last = runs.slice(-15);
+        row.append(el("div", {className: "card"}, el("h2", {textContent: "Pass rate over time", style: "font-size:17px;margin:0 0 4px"}), el("div", {className: "muted", textContent: last.length ? "Last " + last.length + " runs. Red dots had failures." : "No history yet."}), last.length ? lineChart(last) : empty("Run the tests to build history.")),
+          el("div", {className: "card"}, el("h2", {textContent: "Latest run", style: "font-size:17px;margin:0 0 14px"}), donut(r.passed, r.failed, r.skipped), legend([["var(--green)", "Passed"], ["var(--red)", "Failed"], ["var(--amber)", "Skipped"]])));
+        o.append(row);
+        const slow = [...tests()].sort((a, b) => b.durationMs - a.durationMs).slice(0, 5);
+        if (slow.length) o.append(panel("Slowest tests", "Candidates for speeding up.", ...slow.map(t => line(t.name, dur(t)))));
+        o.append(panel("Recent Test Executions", loadError || "Live results from your TestNG execution. Select a test to inspect it.", testTable(tests().slice(0, 8))));
+        return o
+      },
 
-                if (!response.ok) {
-                    throw new Error("Screenshot not found");
-                }
+      cases() {
+        const o = panel("All test cases", ""), tb = el("div"), count = el("div", {className: "muted"});
+        const draw = () => {
+          const list = tests().filter(t => t.name.toLowerCase().includes(F.q.toLowerCase()) && (F.module === "All" || moduleOf(t) === F.module) && (F.status === "All" || t.status === F.status));
+          tb.replaceChildren(testTable(list, true)); count.textContent = "Showing " + list.length + " of " + tests().length + " test cases. Status is from the latest run."
+        };
+        const q = el("input", {type: "search", placeholder: "Search by test name", value: F.q}); q.addEventListener("input", () => {F.q = q.value; draw()});
+        const mk = (key, opts) => {const s = el("select", {}, opts.map(([v, l]) => el("option", {value: v, textContent: l, selected: F[key] === v}))); s.addEventListener("change", () => {F[key] = s.value; draw()}); return s};
+        o.append(el("div", {className: "toolbar"}, q, mk("module", [["All", "All modules"], ["Login", "Login"], ["Cart", "Cart"], ["Checkout", "Checkout"]]), mk("status", [["All", "All statuses"], ["PASS", "Passed"], ["FAIL", "Failed"], ["SKIP", "Skipped"]])), count, tb);
+        draw(); return o
+      },
 
-                const blob = await response.blob();
-
-                screenshot = await new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-
-                    reader.onload = () => resolve(
-                        '<br><img src="' + reader.result +
-                        '" width="320" style="margin-top:10px;">'
-                    );
-
-                    reader.onerror = reject;
-                    reader.readAsDataURL(blob);
-                });
-
-            } catch (error) {
-                screenshot =
-                    "<br><i>Screenshot could not be embedded.</i>";
-            }
+      runs() {
+        const o = el("div"), n = runs.length;
+        if (!n) {o.append(panel("No runs yet", "Run the tests to start recording execution history.")); return o}
+        const rates = runs.map(r => +rate(r.passed, r.total)), lastR = rates[n - 1], prevR = n > 1 ? rates[n - 2] : null;
+        const d = prevR === null ? null : (lastR - prevR).toFixed(1);
+        o.append(el("section", {className: "grid g4"}, stat("Runs recorded", n), stat("Average pass rate", (rates.reduce((a, b) => a + b, 0) / n).toFixed(1) + "%", "blue"),
+          stat("Latest vs previous", d === null ? "—" : (d > 0 ? "+" : "") + d + "%", d > 0 ? "green" : d < 0 ? "red" : "", lastR + "% latest"), stat("Runs with failures", runs.filter(r => r.failed).length, "red")));
+        const last = runs.slice(-15);
+        o.append(el("section", {className: "grid g2", style: "margin-top:16px"},
+          el("div", {className: "card"}, el("h2", {textContent: "Pass rate trend", style: "font-size:17px;margin:0 0 4px"}), el("div", {className: "muted", textContent: "Last " + last.length + " runs"}), lineChart(last)),
+          el("div", {className: "card"}, el("h2", {textContent: "Passed vs failed", style: "font-size:17px;margin:0 0 4px"}), el("div", {className: "muted", textContent: "Tests per run"}), barChart(last), chartLegend())));
+        if (runs.some(r => r.tests && r.tests.length)) {
+          const f = flakyTests();
+          o.append(panel("Flaky tests", "Tests that both passed and failed in the last 15 runs.", ...(f.length ? f.map(n => line(n, "Unstable", "amber")) : [empty("No flaky tests found.")])));
         }
+        const tb = el("tbody"), list = [...runs].reverse();
+        list.forEach((run, i) => {
+          const prev = list[i + 1], dd = prev ? (rate(run.passed, run.total) - rate(prev.passed, prev.total)).toFixed(1) : null;
+          const tr = el("tr", {className: "click" + (selRun === run ? " sel" : "")}, el("td", {textContent: run.timestamp}), el("td", {textContent: run.total}), el("td", {className: "green", textContent: run.passed}), el("td", {className: "red", textContent: run.failed}), el("td", {className: "amber", textContent: skipped(run)}), el("td", {textContent: rate(run.passed, run.total) + "%"}),
+            el("td", {className: dd > 0 ? "green" : dd < 0 ? "red" : "muted", textContent: dd === null ? "—" : (dd > 0 ? "+" : "") + dd + "%"}));
+          clickable(tr, () => {selRun = run; render(); $("#runDetail").scrollIntoView({behavior: "smooth", block: "nearest"})}); tb.append(tr)
+        });
+        o.append(panel("Execution history", "Select a run to see its details. The last column compares each run with the one before it.", labelCells(el("table", {style: "margin-top:10px"}, th("Run Time", "Total", "Passed", "Failed", "Skipped", "Pass Rate", "vs previous"), tb))));
+        if (selRun) {
+          const r = selRun, p = panel("Run on " + r.timestamp, "", el("section", {className: "grid g2", style: "margin-top:12px;align-items:center"}, donut(r.passed, r.failed, skipped(r)),
+            el("div", {}, el("p", {}, "Passed: ", el("b", {className: "green", textContent: r.passed})), el("p", {}, "Failed: ", el("b", {className: "red", textContent: r.failed})), el("p", {}, "Skipped: ", el("b", {className: "amber", textContent: skipped(r)})))));
+          if (r.tests && r.tests.length) {const b = el("tbody"); r.tests.forEach(t => b.append(el("tr", {}, el("td", {textContent: t.name}), el("td", {textContent: moduleOf(t)}), el("td", {}, pill(t.status))))); p.append(labelCells(el("table", {style: "margin-top:16px"}, th("Test Name", "Module", "Status"), b)))}
+          else p.append(el("p", {className: "muted", textContent: "This run only saved totals. Save a tests list with each run in test-history.json to see which tests passed or failed."}));
+          p.id = "runDetail"; o.append(p)
+        }
+        return o
+      },
 
-        return "<tr><td>" + esc(t.name) +
-            "</td><td>" + moduleOf(t) +
-            "</td><td>" + dur(t) +
-            "</td><td>" + t.status +
-            "</td><td>" + esc(t.failureMessage || "") +
-            screenshot + "</td></tr>";
-    }));
+      reports() {
+        const o = el("div"), ts = [...tests()].sort((a, b) => (b.status === "FAIL") - (a.status === "FAIL"));
+        const r = latest(), bar = el("div", {className: "toolbar", style: "margin-top:0"}, el("span", {className: "muted", textContent: r.failed + " failed, " + r.passed + " passed, " + r.skipped + " skipped in the latest run."}));
+        const dl = el("button", {textContent: "Download HTML report"}); dl.addEventListener("click", downloadReport);
+        const csv = el("button", {className: "ghost", textContent: "Export CSV"}); csv.addEventListener("click", downloadCSV); bar.append(dl, csv); o.append(bar);
+        if (!ts.length) {o.append(panel("No results", "Run the tests, then come back to investigate.")); return o}
+        let t = ts.find(x => x.name === selTest) || ts[0];
+        const list = el("div", {className: "card list"});
+        ts.forEach(x => {
+          const it = el("div", {className: "item" + (x === t ? " sel" : "")}, el("div", {}, el("div", {textContent: x.name}), el("div", {className: "muted", style: "font-size:12px", textContent: moduleOf(x)})), pill(x.status));
+          clickable(it, () => {
+            const top = list.scrollTop; selTest = x.name; render();
+            $(".list").scrollTop = top;
+            if (narrow.matches) $("#detail").scrollIntoView({behavior: "smooth"})
+          }); list.append(it)
+        });
+        const d = el("div", {className: "card", id: "detail"}, el("h2", {textContent: t.name, style: "margin:0 0 8px;font-size:20px"}), pill(t.status),
+          el("div", {className: "muted", style: "margin-top:10px", textContent: descOf(t)}),
+          el("div", {className: "meta"}, el("div", {}, el("b", {textContent: "Module"}), moduleOf(t)), el("div", {}, el("b", {textContent: "Duration"}), dur(t)), el("div", {}, el("b", {textContent: "Status"}), t.status)));
+        if (t.status === "FAIL") d.append(el("b", {textContent: "Error message"}), el("div", {className: "errbox red", textContent: t.failureMessage || "No failure message was recorded."}));
+        else d.append(el("div", {className: "muted", textContent: t.status === "PASS" ? "This test passed. There are no errors to show." : "This test was skipped."}));
+        d.append(el("div", {style: "margin-top:16px"}, el("b", {textContent: "Screenshot"})));
+        if (t.screenshotPath) {
+          const box = el("div", {style: "margin-top:10px"}), img = el("img", {className: "shot", src: t.screenshotPath, alt: "Screenshot for " + t.name});
+          img.onerror = () => box.replaceChildren(el("div", {className: "muted", textContent: "Screenshot file could not be loaded from " + t.screenshotPath}));
+          box.append(img, el("div", {style: "margin-top:8px"}, el("a", {href: t.screenshotPath, target: "_blank", textContent: "Open full size"}))); d.append(box)
+        }
+        else d.append(el("div", {className: "muted", style: "margin-top:8px", textContent: "No screenshot was captured for this test."}));
+        o.append(el("section", {className: "split"}, list, d)); return o
+      },
 
-    const html =
-        "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
-        "<title>Test Report</title>" +
-        "<style>body{font-family:Arial;margin:32px;color:#172033}" +
-        "table{border-collapse:collapse;width:100%}" +
-        "th,td{border-bottom:1px solid #e5e7eb;padding:10px;" +
-        "text-align:left;vertical-align:top}" +
-        "img{max-width:100%;height:auto}</style></head><body>" +
-        "<h1>E-Commerce Test Report</h1>" +
-        "<p>Generated " + new Date().toLocaleString() + "</p>" +
-        "<p><b>Total:</b> " + r.total +
-        " &nbsp; <b>Passed:</b> " + r.passed +
-        " &nbsp; <b>Failed:</b> " + r.failed +
-        " &nbsp; <b>Skipped:</b> " + r.skipped +
-        " &nbsp; <b>Pass rate:</b> " +
-        rate(r.passed, r.total) + "%</p>" +
-        "<table><thead><tr><th>Test</th><th>Module</th>" +
-        "<th>Duration</th><th>Status</th><th>Details</th>" +
-        "</tr></thead><tbody>" + rows.join("") +
-        "</tbody></table></body></html>";
-
-    const blob = new Blob([html], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-
-    const a = el("a", {
-        href: url,
-        download: "test-report-" +
-            new Date().toISOString().slice(0, 10) + ".html"
-    });
-
-    document.body.append(a);
-    a.click();
-    a.remove();
-
-    URL.revokeObjectURL(url);
-}
+      settings() {
+        const o = panel("Dashboard", "");
+        const row = (t, h, c) => el("div", {className: "row"}, el("div", {}, el("strong", {textContent: t}), el("div", {className: "muted", textContent: h})), c);
+        const sel = (k, opts, after) => {const s = el("select", {}, opts.map(([v, l]) => el("option", {value: v, textContent: l, selected: String(settings[k]) === v}))); s.addEventListener("change", () => {settings[k] = s.value; save(); after && after()}); return s};
+        const chk = k => {const c = el("input", {type: "checkbox", checked: !!settings[k], style: "width:20px;height:20px"}); c.addEventListener("change", () => {settings[k] = c.checked; save()}); return c};
+        const rb = el("button", {className: "ghost", textContent: "Reset"}); rb.addEventListener("click", () => {settings = Object.assign({}, defaults); save(); applyTheme(); setupTimer(); render()});
+        o.append(row("Auto refresh", "How often results reload on their own.", sel("refresh", [["0", "Off"], ["10", "Every 10 seconds"], ["30", "Every 30 seconds"], ["60", "Every minute"]], setupTimer)),
+          row("Theme", "Choose dark, light, or match your system.", sel("theme", [["dark", "Dark"], ["light", "Light"], ["auto", "System"]], applyTheme)),
+          el("h2", {textContent: "Report preferences", style: "margin-top:26px"}),
+          row("Include screenshots", "Add screenshots to the downloaded report.", chk("shots")),
+          row("Failed tests only", "Leave passing tests out of the downloaded report.", chk("failOnly")),
+          row("Reset settings", "Restore all settings to their defaults.", rb));
+        return o
+      }
+    };
+    const titles = {dashboard: ["Automation Dashboard", "E-Commerce Test Automation Suite"], cases: ["Test Cases", "Search, filter and open any automated test"], runs: ["Test Runs", "Execution trends and history"], reports: ["Reports", "Failure investigation and downloadable report"], settings: ["Settings", "Refresh, theme and report options"]};
 
 
-  function currentView() {const v = location.hash.slice(1); return views[v] ? v : "dashboard"}
-  function render() {
-    const v = currentView();
-    document.querySelectorAll("aside a").forEach(a => a.classList.toggle("active", a.dataset.v === v));
-    $("#title").textContent = titles[v][0]; $("#subtitle").textContent = titles[v][1];
-    $("#view").replaceChildren(views[v]())
+  async function downloadReport() {
+      const r = latest();
+      const list = tests().filter(
+          t => !settings.failOnly || t.status === "FAIL"
+      );
+
+      const rows = await Promise.all(list.map(async t => {
+          let screenshot = "";
+
+          if (settings.shots && t.screenshotPath) {
+              try {
+                  const response = await fetch(t.screenshotPath);
+
+                  if (!response.ok) {
+                      throw new Error("Screenshot not found");
+                  }
+
+                  const blob = await response.blob();
+
+                  screenshot = await new Promise((resolve, reject) => {
+                      const reader = new FileReader();
+
+                      reader.onload = () => resolve(
+                          '<br><img src="' + reader.result +
+                          '" width="320" style="margin-top:10px;">'
+                      );
+
+                      reader.onerror = reject;
+                      reader.readAsDataURL(blob);
+                  });
+
+              } catch (error) {
+                  screenshot =
+                      "<br><i>Screenshot could not be embedded.</i>";
+              }
+          }
+
+          return "<tr><td>" + esc(t.name) +
+              "</td><td>" + moduleOf(t) +
+              "</td><td>" + dur(t) +
+              "</td><td>" + t.status +
+              "</td><td>" + esc(t.failureMessage || "") +
+              screenshot + "</td></tr>";
+      }));
+
+      const html =
+          "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+          "<meta name='viewport' content='width=device-width, initial-scale=1'>" +
+          "<title>Test Report</title>" +
+          "<style>body{font-family:Arial;margin:32px;color:#172033}" +
+          "table{border-collapse:collapse;width:100%}" +
+          "th,td{border-bottom:1px solid #e5e7eb;padding:10px;" +
+          "text-align:left;vertical-align:top}" +
+          "img{max-width:100%;height:auto}" +
+          "td{overflow-wrap:anywhere}.wrap{overflow-x:auto}" +
+          "@media(max-width:600px){body{margin:12px}th,td{padding:6px;font-size:12px}}</style></head><body>" +
+          "<h1>E-Commerce Test Report</h1>" +
+          "<p>Generated " + new Date().toLocaleString() + "</p>" +
+          "<p><b>Total:</b> " + r.total +
+          " &nbsp; <b>Passed:</b> " + r.passed +
+          " &nbsp; <b>Failed:</b> " + r.failed +
+          " &nbsp; <b>Skipped:</b> " + r.skipped +
+          " &nbsp; <b>Pass rate:</b> " +
+          rate(r.passed, r.total) + "%</p>" +
+          "<div class='wrap'><table><thead><tr><th>Test</th><th>Module</th>" +
+          "<th>Duration</th><th>Status</th><th>Details</th>" +
+          "</tr></thead><tbody>" + rows.join("") +
+          "</tbody></table></div></body></html>";
+
+      const blob = new Blob([html], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+
+      const a = el("a", {
+          href: url,
+          download: "test-report-" +
+              new Date().toISOString().slice(0, 10) + ".html"
+      });
+
+      document.body.append(a);
+      a.click();
+      a.remove();
+
+      URL.revokeObjectURL(url);
   }
-  function applyTheme() {const dark = settings.theme === "dark" || (settings.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches); document.documentElement.dataset.theme = dark ? "dark" : "light"}
-  let timer = null; function setupTimer() {clearInterval(timer); if (+settings.refresh) timer = setInterval(loadData, settings.refresh * 1000)}
-  $("#refreshButton").addEventListener("click", loadData);
-  addEventListener("hashchange", render);
-  applyTheme(); setupTimer(); loadData();
+
+
+    function currentView() {const v = location.hash.slice(1); return views[v] ? v : "dashboard"}
+    function render() {
+      const v = currentView();
+      document.querySelectorAll("aside a").forEach(a => a.classList.toggle("active", a.dataset.v === v));
+      $("#title").textContent = titles[v][0]; $("#subtitle").textContent = titles[v][1];
+      const old = document.activeElement, typing = old && old.type === "search", pos = typing ? old.selectionStart : 0;
+      $("#view").replaceChildren(views[v]());
+      if (typing) {const q = $("#view input[type=search]"); if (q) {q.focus(); q.setSelectionRange(pos, pos)}}
+    }
+    function applyTheme() {const dark = settings.theme === "dark" || (settings.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches); document.documentElement.dataset.theme = dark ? "dark" : "light"}
+    let timer = null; function setupTimer() {clearInterval(timer); if (+settings.refresh) timer = setInterval(loadData, settings.refresh * 1000)}
+    $("#refreshButton").addEventListener("click", loadData);
+    narrow.addEventListener("change", render);
+    function setMenu(open) {$("#menu").classList.toggle("open", open); $("#menuButton").setAttribute("aria-expanded", open); $("#menuButton").setAttribute("aria-label", open ? "Close menu" : "Open menu")}
+    $("#menuButton").addEventListener("click", () => setMenu(!$("#menu").classList.contains("open")));
+    document.addEventListener("click", e => {if (!e.target.closest("#menuButton")) setMenu(false)});
+    document.addEventListener("keydown", e => {if (e.key === "Escape" && $("#menu").classList.contains("open")) {setMenu(false); $("#menuButton").focus()}});
+    addEventListener("hashchange", () => {render(); scrollTo(0, 0)});
+    applyTheme(); setupTimer(); loadData();
 </script>
 </body>
 
