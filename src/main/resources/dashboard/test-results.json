@@ -1,0 +1,8 @@
+{
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "timestamp": "2026-12-27 21:20:08",
+  "tests": [{"name":"addProductToCartTest","status":"PASS","durationMs":319,"failureMessage":"","screenshotPath":""},{"name":"multipleProductsInCartTest","status":"PASS","durationMs":2754,"failureMessage":"","screenshotPath":""},{"name":"removeProductFromCartTest","status":"PASS","durationMs":2245,"failureMessage":"","screenshotPath":""},{"name":"completeCheckoutTest","status":"PASS","durationMs":2700,"failureMessage":"","screenshotPath":""},{"name":"invalidLoginTest","status":"PASS","durationMs":2215,"failureMessage":"","screenshotPath":""},{"name":"validLoginTest","status":"PASS","durationMs":2229,"failureMessage":"","screenshotPath":""}]
+}
